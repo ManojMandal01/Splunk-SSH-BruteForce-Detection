@@ -1,0 +1,39 @@
+Query 1: Top Targeted Accounts
+
+index=* sourcetype=secure-2 "Failed password"
+| rex "for (?:invalid user )?(?<user>\S+)"
+| stats count by user
+| sort -count
+
+Query 2: Top Attacker IPs
+
+index=* sourcetype=secure-2 "Failed password"
+| rex "from (?<src_ip>\d+\.\d+\.\d+\.\d+)"
+| stats count by src_ip
+| sort -count
+
+Query 3: Brute Force Detection
+
+index=* sourcetype=secure-2 "Failed password"
+| rex "from (?<src_ip>\d+\.\d+\.\d+\.\d+)"
+| stats count by src_ip
+| where count > 10
+| sort -count
+
+Query 4: Attack Timeline
+
+index=* sourcetype=secure-2 "Failed password"
+| timechart span=1h count
+
+Query 5: Successful Logins
+
+index=* sourcetype=secure-2 ("Accepted password" OR "session opened")
+
+Query 6: Top Attacker IPs by Failed Attempts and Unique Targeted Users
+
+index=* sourcetype=secure-2 "Failed password"
+| rex "for (?:invalid user )?(?<user>\S+)"
+| rex "from (?<src_ip>\d+\.\d+\.\d+\.\d+)"
+| stats count as Failed_Attempts dc(user) as Unique_Targeted_Users by src_ip
+| sort -Failed_Attempts
+| head 10
