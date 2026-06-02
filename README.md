@@ -211,4 +211,9 @@ Splunk-SSH-BruteForce-Detection/
 
 ## Outcome
 
-This project demonstrates practical SOC analyst skills by detecting and investigating SSH brute-force attacks, analyzing authentication logs, creating SPL-based detections, correlating attacker activity, and documenting findings through an incident report and dashboard visualizations.
+- Analyzed 33,000+ Linux authentication events using Splunk SPL.
+- Detected and investigated SSH brute-force activity.
+- Correlated attacker IPs with targeted user accounts.
+- Investigated successful authentication events.
+- Mapped findings to MITRE ATT&CK T1110 (Brute Force).
+- Produced dashboards and incident reports for SOC-style investigations.
